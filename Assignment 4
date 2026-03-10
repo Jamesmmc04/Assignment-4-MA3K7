@@ -1,0 +1,87 @@
+#Assignment 4
+#Monte Carlo Simulation to approximate probabilities that we land on P(k)
+import random
+
+#function where we can change number of trials easily
+def simulate(target, trials=10000):
+    hits = 0 #keeps track of number of times we land on k
+
+    for _ in range(trials):
+        pos = 1 #we start at lily pad (or number) 1
+
+        while pos < target: #keep going until we hit our target
+            pos = pos + random.choice([1,2]) #we can add either 1 or 2 each time
+
+        if pos == target:  #when we hit our target
+            hits = hits + 1 #increment hits by 1
+#otherwise, hits does not increment
+    return hits/trials #works out the probability of landing on that space by finding hits / trials
+
+#check results for n = 2 up to 12, and also for n = 25
+print(simulate(2))
+print(simulate(3))
+print(simulate(4))
+print(simulate(5))
+print(simulate(6))
+print(simulate(7))
+print(simulate(8))
+print(simulate(9))
+print(simulate(10))
+print(simulate(11))
+print(simulate(12))
+print(simulate(25))
+
+
+
+#Extension
+#Now our frog can make 3 jumps of size 1, 2 or 3
+import random
+
+def simulate(target, trials=10000):
+    hits = 0
+
+    for _ in range(trials):
+        pos = 1 #we start at the number 1
+
+        while pos < target: #keep going until we hit our target
+            pos = pos + random.choice([1,2,3]) #we can add either 1, 2 or 3 each time
+
+        if pos == target:  #when we hit our target
+            hits = hits + 1 #increment hits by 1
+#otherwise, hits does not increment
+    return hits/trials #works out the probability of landing on that space by finding hits / trials
+
+#I check the reuslts for small k, but also for bigger k, and the probability does approach 0.5
+print(simulate(2))
+print(simulate(3))
+print(simulate(4))
+print(simulate(5))
+print(simulate(6))
+print(simulate(7))
+print(simulate(8))
+print(simulate(9))
+print(simulate(10))
+print(simulate(11))
+print(simulate(12))
+print(simulate(25))
+print(simulate(26))
+print(simulate(27))
+print(simulate(28))
+print(simulate(50))
+
+
+#Stage 4 Review
+#we will now use our recursion to check the answers to the problem with 2 jumps
+P = [0]*30 #creates a list of 30 zeroes
+
+#base cases
+P[2] = 0.5
+P[3] = 0.75
+
+#computes up to n = 25 using our recursion
+for k in range(2, 26):
+    P[k+2] = 1 - 0.5 * P[k]  #using our recursion formula
+
+#print results
+for n in range(2, 26):
+    print(n, P[n])
